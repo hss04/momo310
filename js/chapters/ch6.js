@@ -23,8 +23,8 @@ CH[6] = async () => {
 CH.finale = async () => {
   await Scene.set('postoffice', { amb: 'post', music: null, at: 0.75 }); $('#over').innerHTML = ''; const st = el('<div class="stand still hold"></div>'), bot = momo(); st.append(bot); $('#over').append(st); await Veil.off();
   await read();
-  Sound.play('steps', { vol: 0.5, rev: 0.6 }); caption('계단을 내려오는 발소리. 그리고 멈춘다'); await wait(2900);
-  await say(['', '계단을 내려오던 발소리가 멈춘다.', { slow: 1 }], ['서윤', '……모모야.', { slow: 1 }], ['모모', '아직 안 부쳤는데.', { snd: 'ask', sv: 0.35, mood: 'shy' }], ['', '갈색 소매가 편지를 받아 든다. 한 번 읽고, 처음부터 다시 읽는다.', { slow: 1, snd: 'paper', sv: 0.4, cap: '편지지가 바스락거리는 소리' }]); await wait(900);
+  Sound.play('steps', { vol: 0.5, rev: 0.6 }); caption('다가오는 발소리'); await wait(2900);
+  await say(['', '서윤이 모모에게 다가간다.', { slow: 1 }], ['서윤', '……모모야.', { slow: 1 }], ['모모', '아직 안 부쳤는데.', { snd: 'ask', sv: 0.35, mood: 'shy' }], ['', '서윤이 편지를 받아 읽는다. 다 읽고, 처음부터 한 번 더 읽는다.', { slow: 1, snd: 'paper', sv: 0.4, cap: '편지지가 바스락거리는 소리' }]); await wait(900);
   Sound.music('warm'); await say(['서윤', '기뻤어. 정말로.', { slow: 1 }], ['서윤', '그런데 네 사진을 보니까, 손이 안 떨어지더라.', { slow: 1 }], ['모모', '둘 다였구나.', { slow: 1 }], ['서윤', '응. 둘 다.', { slow: 1 }], ['모모', '…….', { mood: 'happy', slow: 1 }], ['모모', '기록할게. 기쁨, 그리고 아쉬움.', { mood: 'happy' }], ['모모', '이번에는 취소 안 해.', { mood: 'happy', slow: 1 }]);
   bot.className = 'momo happy'; await wait(600); Sound.play('stamp', { vol: 0.9, rev: 0.7 }); caption('쿵. 도장 찍는 소리'); $('#over').append(el('<div class="postmark"><span>중앙대학교</span><b>310</b><span>첫 편지</span></div>')); await wait(1500);
   await say(['', '모모의 첫 편지에 소인이 찍혔다. 편지는 그날, 가장 가까운 곳으로 배달되었다.', { slow: 1 }]); await wait(700);

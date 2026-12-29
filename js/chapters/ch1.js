@@ -7,7 +7,7 @@ CH[1] = async () => {
   await Scene.set('lobby', { amb: 'hall', music: 'search', at: 0.25, alt: '눈 내린 겨울 저녁, 310관 1층 로비' }); await Veil.off();
   await say(['', '눈이 그친 저녁. 중앙대학교 310관.'], ['시스템', '조사 요청 1건. 멀티모달 인공지능 연구실, 서윤.']);
   await Veil.on(); await Scene.set('desk', { amb: 'room', at: 0.35, alt: '연구실 책상. 빈 충전대와 사진, 녹음기, 메모가 놓여 있다' }); await Veil.off();
-  await say(['서윤', '와 주셔서 감사해요.', { snd: 'steps', sv: 0.35, cap: '다가오는 발소리' }], ['서윤', '모모가 없어졌어요. 여섯 시까지는 여기 충전대에 있었거든요.'], ['서윤', '오늘이 제 마지막 출근이라…… 인사는 하고 가려고 했는데.'], ['서윤', '요즘 기록이 자꾸 어긋났어요. 고장 난 걸까요.']);
+  await say(['서윤', '와 주셔서 감사해요.', { snd: 'steps', sv: 0.35, cap: '다가오는 발소리' }], ['서윤', '모모가 없어졌어요. 우리 연구실이 돌보는 로봇 네 대 중 하나예요.'], ['서윤', '여섯 시까지는 여기 충전대에 있었거든요.'], ['서윤', '오늘이 제 마지막 출근이라…… 인사는 하고 가려고 했는데.'], ['서윤', '요즘 기록이 자꾸 어긋났어요. 고장 난 걸까요.']);
   const got = {}; Hint.set('빛나는 물건을 눌러 봐. 사진, 녹음기, 메모에 모모의 흔적이 있어.');
   await Scene.explore([
     { id: 'photo', name: '모모가 찍힌 사진', x: 160, y: 165, w: 340, h: 375, need: 1, run: async () => { await photo(); got.p = 1; } },
@@ -61,7 +61,7 @@ async function record() {
 
 /* 메모: 문장 속에서 구별되는 말을 짚는다 */
 async function memo() {
-  const L = [['모모 돌보는 법', 'h'], ['밤 열 시에 [충전]하기.', '모든 로봇이 충전한다. 구별할 수 없다.'], ['[바퀴]에 기름칠은 금요일마다.', '바퀴도 모두 달고 있다.'], ['계단은 무서워하니까 [같이] 가기.', '다정한 메모다. 하지만 사진이나 기록과 맞춰 볼 수 없다.'], ['이름표를 자꾸 떼어 내서', ''], ['대신 [노란 별 스티커]를 붙여 줬다.', '*'], ['그 뒤로는 한 번도 안 뗐다.', '']];
+  const L = [['모모 돌보는 법', 'h'], ['밤 열 시에 [충전]하기.', '네 대 모두 충전한다. 모모만의 특징은 아니다.'], ['[바퀴]에 기름칠은 금요일마다.', '같은 기종이라 네 대 모두 바퀴로 다닌다. 모모만의 특징은 아니다.'], ['계단은 무서워하니까 [같이] 가기.', '다정한 메모다. 하지만 사진이나 기록과 맞춰 볼 수 없다.'], ['이름표를 자꾸 떼어 내서', ''], ['대신 [노란 별 스티커]를 붙여 줬다.', '*'], ['그 뒤로는 한 번도 안 뗐다.', '']];
   const s = Work.open(`<div class="note">${L.map(([t, r]) => `<p class="${r === 'h' ? 'h' : ''}">${t.replace(/\[(.+?)\]/, (_, w) => `<button data-r="${r}">${w}</button>`)}</p>`).join('')}</div><p class="lead">모모만의 특징을 가리키는 말을 누르세요.</p>`, 'narrow notesheet');
   Hint.set('다른 로봇에게도 해당하는 말은 특징이 될 수 없어.', '이름표 대신 붙여 준 것이 있어.'); Work.memo('서윤의 글씨다.');
   await new Promise(ok => $$('.note button', s).forEach(b => b.onclick = () => { if (b.dataset.r === '*') { b.classList.add('circled'); ok(); } else { b.classList.add('no'); Work.memo(b.dataset.r); Sound.play('click', { vol: 0.5 }); } }));
@@ -70,7 +70,7 @@ async function memo() {
 
 /* 대조: 세 특징이 모두 맞는 기록 하나 */
 async function match() {
-  await say(['시스템', '이탈 기록 4건 발견. 개체 이름 손상.'], ['서윤', '우리 층 로봇이 네 대예요. 이 중에 모모 기록이 있을 거예요.']);
+  await say(['시스템', '이탈 기록 4건 발견. 개체 이름 손상.'], ['서윤', '로봇 네 대는 모두 같은 기종이에요. 몸은 똑같고, 눈 색이나 신호음이 조금씩 달라요.'], ['서윤', '이 중에 모모 기록이 있을 거예요.']);
   const R = [['#7df3f4', 3, '가슴에 노란 별 스티커'], ['#7df3f4', 2, '가슴에 노란 이름표'], ['#8be08a', 2, '가슴에 노란 별 스티커'], ['#7df3f4', 2, '가슴에 노란 별 스티커']], ORD = [0, 3, 2, 1];
   const wf = n => ICON.wave(Array.from({ length: 26 }, (_, i) => Math.max(0.06, ...(n === 3 ? [6, 13, 20] : [8, 15]).map(c => 0.95 * Math.exp(-(((i - c) / 1.4) ** 2))))));
   const s = Work.open(`<h3>네 대의 기록</h3><p class="lead">사진, 소리, 글이 모두 모모와 맞는 기록에 별을 붙이세요.</p><div class="logs">${ORD.map((k, i) => `<article class="log" data-k="${k}"><div class="face"></div><button class="snd" aria-label="기록 ${i + 1} 소리 재생">${ICON.play}${wf(R[k][1])}</button><p>${R[k][2]}</p><button class="pin">별 붙이기</button></article>`).join('')}</div><p class="found3"><span>파란 눈</span><span>신호 두 번</span><span>노란 별 스티커</span></p>`);

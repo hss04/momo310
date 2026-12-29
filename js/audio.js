@@ -24,7 +24,7 @@ const Sound = (() => {
     store(KEY, vol); if (!ctx) return; const t = ctx.currentTime;
     if (song && song.el) song.el.volume = tagVol();
     bus.master.gain.setTargetAtTime(vol.mute ? 0 : 1, t, 0.02);
-    for (const k of ['music', 'amb', 'sfx', 'type']) bus[k].gain.setTargetAtTime(vol[k] * vol[k] * ({ music: 0.28, amb: 0.9, sfx: 0.75, type: 0.62 })[k], t, 0.03);
+    for (const k of ['music', 'amb', 'sfx', 'type']) bus[k].gain.setTargetAtTime(vol[k] * vol[k] * ({ music: 0.28, amb: 0.32, sfx: 0.75, type: 0.62 })[k], t, 0.03);
   }
   function get(n, amb) {
     if (cache[n]) return cache[n]; const x = amb ? Synth.ambient(n, ctx.sampleRate) : Synth.render(n, ctx.sampleRate);
