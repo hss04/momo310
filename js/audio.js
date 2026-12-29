@@ -24,7 +24,7 @@ const Sound = (() => {
     store(KEY, vol); if (!ctx) return; const t = ctx.currentTime;
     if (song && song.el) song.el.volume = tagVol();
     bus.master.gain.setTargetAtTime(vol.mute ? 0 : 1, t, 0.02);
-    for (const k of ['music', 'amb', 'sfx', 'type']) bus[k].gain.setTargetAtTime(vol[k] * vol[k] * ({ music: 0.8, amb: 0.9, sfx: 1.1, type: 0.9 })[k], t, 0.03);
+    for (const k of ['music', 'amb', 'sfx', 'type']) bus[k].gain.setTargetAtTime(vol[k] * vol[k] * ({ music: 0.28, amb: 0.9, sfx: 0.75, type: 0.62 })[k], t, 0.03);
   }
   function get(n, amb) {
     if (cache[n]) return cache[n]; const x = amb ? Synth.ambient(n, ctx.sampleRate) : Synth.render(n, ctx.sampleRate);
@@ -68,7 +68,7 @@ const Sound = (() => {
   /* assets/bgm의 곡을 필요할 때 불러와 반복 재생한다. 못 불러오면 합성 피아노로 대신한다 */
   const BGM = n => 'assets/bgm/' + n + '.mp3';
   const FILE = location.protocol === 'file:'; // 이때는 fetch가 막히므로 audio 태그로 재생한다
-  const tagVol = () => vol.mute ? 0 : vol.music * vol.music * 0.8;
+  const tagVol = () => vol.mute ? 0 : vol.music * vol.music * 0.28;
   function music(n) {
     if (!ctx || mood === n) return; mood = n; clearInterval(musicTimer); if (song) { song.stop(); song = null; } if (!n) return;
     const fail = () => { if (mood === n) { song = null; piano(); } };
@@ -96,6 +96,6 @@ const Sound = (() => {
       }
     }, 120);
   }
-  function note(semi, g, t) { const s = ctx.createBufferSource(), a = ctx.createGain(); s.buffer = get('piano'); s.playbackRate.value = Math.pow(2, semi / 12); a.gain.value = g * (0.85 + Math.random() * 0.3); s.connect(a); a.connect(bus.music); a.connect(bus.musicWet); s.start(t); }
+  function note(semi, g, t) { const s = ctx.createBufferSource(), a = ctx.createGain(); s.buffer = get('piano'); s.playbackRate.value = Math.pow(2, semi / 12); a.gain.value = 1.8 * g * (0.85 + Math.random() * 0.3); s.connect(a); a.connect(bus.music); a.connect(bus.musicWet); s.start(t); }
   return { init, play, blip, stopBlips, ambience, ambLevel, music, vol, apply, get liveBlips() { return blips.size; }, get ctx() { return ctx; }, get song() { return song ? song.n : null; }, get musicBus() { return bus.music; } };
 })();
