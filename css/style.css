@@ -68,3 +68,4 @@ input[type=range]{appearance:none;-webkit-appearance:none;height:34px;background
 body{-webkit-user-select:none;user-select:none}.pg{-webkit-user-select:text;user-select:text}
 /* 밝은 간판이나 창 위에서도 장 이름이 읽히도록 바탕을 깐다 */
 #place:not(:empty){background:#1a2140b8;border-radius:5px;padding:.32em .8em}#place{white-space:nowrap}.port #place:not(:empty){padding:.3em .5em;font-size:13px}.port #hud button{padding:.4em .45em}
+#say .term{font-weight:inherit;color:#ffd97a}

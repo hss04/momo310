@@ -77,10 +77,10 @@ const Talk = (() => {
     if (/[,，·]/.test(ch)) return 130 + Math.random() * 45; return 0;
   }
   /* 글자를 하나씩 드러낸다. 자리는 미리 잡아 두어 줄바꿈이 흔들리지 않는다 */
-  function type(node, text, who, { slow = false, mute = false } = {}) {
+  function type(node, text, who, { slow = false, mute = false, term = '' } = {}) {
     const ch = segment(text), on = document.createElement('span'), off = document.createElement('span'); off.className = 'off'; off.setAttribute('aria-hidden', 'true');
     node.replaceChildren(on, off); let i = 0, due = performance.now() + 60, live = true, fin; const done = new Promise(r => fin = r);
-    const draw = () => { on.textContent = ch.slice(0, i).join(''); off.textContent = ch.slice(i).join(''); }; draw();
+    const draw = () => { const s = ch.slice(0, i).join(''), k = term ? s.indexOf(term) : -1; if (k < 0) on.textContent = s; else { const m = document.createElement('b'); m.className = 'term'; m.textContent = term; on.replaceChildren(s.slice(0, k), m, s.slice(k + term.length)); } off.textContent = ch.slice(i).join(''); }; draw();
     const [a, b] = slow ? [55, 75] : RATE[who] || RATE[''];
     (function step(now) {
       if (!live) return; let moved = false; if (now - due > 400) due = now;
@@ -92,7 +92,7 @@ const Talk = (() => {
   const input = () => { if (press) press(); };
   box.addEventListener('click', e => { e.stopPropagation(); input(); }); $('#sayhit').addEventListener('click', input);
   addEventListener('keydown', e => { if (!api.open || !/^( |Enter|Spacebar)$/.test(e.key) || document.querySelector('dialog[open]')) return; e.preventDefault(); if (!e.repeat) input(); }, true);
-  /* lines: [화자, 문장, {slow, snd, cap, mood, before}] */
+  /* lines: [화자, 문장, {slow, snd, cap, mood, before, term}] term은 금색으로 보여 줄 강의 용어 */
   async function say(...lines) {
     api.open = true; $('#sayhit').hidden = false; document.body.classList.add('talking');
     for (const [who, text, o = {}] of lines) {
